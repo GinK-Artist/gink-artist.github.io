@@ -66,6 +66,10 @@ h2{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 24px}
 .hire{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--trace);border-radius:20px;padding:clamp(24px,4vw,40px);background:radial-gradient(ellipse at 90% 0%,#0f2a1e 0,var(--board) 60%)}
 .hire h2{margin:0 0 6px}
 .hire p{margin:0;color:var(--mute);max-width:48ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.mail code{font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+.copy{appearance:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--trace);background:transparent;color:var(--glow);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;background:var(--board);border-block:1px solid var(--line)}
 .note h3{font-size:22px;margin:0 0 6px;color:var(--glow)}
 .note p{margin:0;color:var(--mute)}
@@ -127,8 +131,9 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-cont
     <div>
       <h2>Work with me</h2>
       <p>AI characters, product and fashion visuals, outfit swaps and short ad films. Tell me about your brand and I will send ideas.</p>
+      <div class="mail"><code id="mail-addr">ginkartist.studio@gmail.com</code><button class="copy" id="copy-mail" type="button">Copy</button></div>
     </div>
-    <a class="btn main" href="https://x.com/GinK_Artist">Message on X</a>
+    <div class="cta"><a class="btn main" href="mailto:ginkartist.studio@gmail.com?subject=Project%20inquiry%20from%20gink-artist.github.io">Email me</a><a class="btn" href="https://x.com/GinK_Artist">Message on X</a></div>
   </div>
 </section>
 </main>
@@ -170,6 +175,16 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-cont
     s.innerHTML=out;
   };
   const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+<script>
+{
+  const b=document.getElementById('copy-mail');
+  if(b)b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('mail-addr').textContent);b.textContent='Copied';}
+    catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mail-addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    setTimeout(()=>{b.textContent='Copy'},1800);
+  });
 }
 </script>
 </body>

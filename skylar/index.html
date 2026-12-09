@@ -66,6 +66,10 @@ h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 16px}
 .cta{margin-block:clamp(40px,7vw,80px);border:1px solid var(--trace);border-radius:20px;padding:clamp(24px,4vw,40px);background:radial-gradient(ellipse at 90% 0%,#0f2a1e 0,var(--board) 60%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .cta h2{margin:0 0 6px}
 .cta p{margin:0;color:var(--mute);max-width:46ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.mail code{font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+.copy{appearance:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--trace);background:transparent;color:var(--glow);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--trace)}
 .btn.main{background:var(--glow);color:#03130b;border-color:var(--glow)}
@@ -127,10 +131,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   <section class="cta" aria-labelledby="cta-h">
     <div>
       <h2 id="cta-h">Want this for your brand?</h2>
-      <p>Outfit swaps, AI characters and short ad films for products and fashion. Send a message on X.</p>
+      <p>Outfit swaps, AI characters and short ad films for products and fashion. Email or message on X.</p>
+      <div class="mail"><code id="mail-addr">ginkartist.studio@gmail.com</code><button class="copy" id="copy-mail" type="button">Copy</button></div>
     </div>
     <div class="btns">
-      <a class="btn main" href="https://x.com/GinK_Artist">Message on X</a>
+      <a class="btn main" href="mailto:ginkartist.studio@gmail.com?subject=Project%20inquiry%20from%20gink-artist.github.io">Email me</a>
+      <a class="btn" href="https://x.com/GinK_Artist">Message on X</a>
       <a class="btn" href="https://higgsfield.ai/s/psfa02106e9c0f409da1c9e423a5a704e1">Original template</a>
     </div>
   </section>
@@ -175,6 +181,16 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
     if(top<0)document.querySelector('.stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
   });
   play();
+}
+</script>
+<script>
+{
+  const b=document.getElementById('copy-mail');
+  if(b)b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('mail-addr').textContent);b.textContent='Copied';}
+    catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mail-addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    setTimeout(()=>{b.textContent='Copy'},1800);
+  });
 }
 </script>
 </body>
