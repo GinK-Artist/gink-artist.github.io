@@ -60,20 +60,25 @@ h2{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 24px}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .chip{font-size:13px;border:1px solid var(--trace);color:var(--glow);border-radius:4px;padding:2px 8px}
-.slot{border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;min-height:200px;color:var(--mute);text-align:center;padding:24px}
+.slot{border:1px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px;color:var(--mute)}
+.slot b{font-family:"Chakra Petch",sans-serif;color:var(--ink);font-size:20px}
+.slot a{color:var(--glow);text-decoration:none;font-weight:600}
+.hire{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--trace);border-radius:20px;padding:clamp(24px,4vw,40px);background:radial-gradient(ellipse at 90% 0%,#0f2a1e 0,var(--board) 60%)}
+.hire h2{margin:0 0 6px}
+.hire p{margin:0;color:var(--mute);max-width:48ch}
 .notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;background:var(--board);border-block:1px solid var(--line)}
 .note h3{font-size:22px;margin:0 0 6px;color:var(--glow)}
 .note p{margin:0;color:var(--mute)}
 footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:800px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.nav .links{gap:14px}.card{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav .links{gap:14px;flex-wrap:nowrap}.nav .links a[href="#notes"]{display:none}.card{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sig{display:none}}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
   <a class="me" href="/"><img src="assets/avatar.jpg" alt="">GK</a>
-  <div class="links"><a href="#works">Portfolio</a><a href="#notes">What I do</a><a href="https://x.com/GinK_Artist">X</a></div>
+  <div class="links"><a href="#works">Portfolio</a><a href="#notes">What I do</a><a href="#hire">Work with me</a><a href="https://x.com/GinK_Artist">X</a></div>
 </nav>
 
 <header class="hero">
@@ -105,7 +110,7 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-cont
           <div class="chips"><span class="chip">AI video</span><span class="chip">Character</span><span class="chip">Higgsfield</span></div>
         </div>
       </a>
-      <div class="slot">Next work loading…</div>
+      <div class="slot"><b>More drops coming</b><span>Short films, ad concepts and new model tests.</span><a href="https://x.com/GinK_Artist">Follow on X for the next one →</a></div>
     </div>
   </div>
 </section>
@@ -115,6 +120,16 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-cont
   <div class="note"><h3>Short films</h3><p>Short AI-driven stories, from character sheet to final cut.</p></div>
   <div class="note"><h3>Advertising</h3><p>Product shots, outfit swaps and ad concepts made fast and on brand.</p></div>
   <div class="note"><h3>Experiments</h3><p>New image and video models, tried the day they land.</p></div>
+</section>
+
+<section class="band" id="hire">
+  <div class="wrap hire">
+    <div>
+      <h2>Work with me</h2>
+      <p>AI characters, product and fashion visuals, outfit swaps and short ad films. Tell me about your brand and I will send ideas.</p>
+    </div>
+    <a class="btn main" href="https://x.com/GinK_Artist">Message on X</a>
+  </div>
 </section>
 </main>
 

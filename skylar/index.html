@@ -3,176 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skylar: five looks, one elevator · GK</title>
-<meta name="description" content="GK's AI character Skylar changes through five outfits inside a steel elevator. Side-by-side with the original template, and how it was made.">
+<title>Skylar · Elevator outfit swap · GK</title>
+<meta name="description" content="GK's AI character Skylar changes through five outfits inside a steel elevator. Compare it with the original template and see how it was made.">
 <meta property="og:title" content="Skylar: five looks, one elevator">
-<meta property="og:description" content="AI character Skylar, five outfits, one elevator. Made with Higgsfield Genjutsu.">
+<meta property="og:description" content="AI character Skylar, five outfits, one elevator. A GK experiment made with Higgsfield Genjutsu.">
 <meta property="og:image" content="https://gink-artist.github.io/assets/og.jpg">
 <meta property="og:url" content="https://gink-artist.github.io/skylar/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@GinK_Artist">
 <link rel="icon" href="../assets/avatar.jpg">
-<meta name="x-search" content="A showcase page for a seven-second AI video in which a character named Skylar changes through five outfits inside a steel elevator. It plays the side-by-side comparison and the final clip, lets you jump to each outfit with elevator-style floor buttons, and explains in three short steps how it was made with a character sheet, generated outfit images and a motion template. Looks like a brushed-steel elevator panel with a red floor display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, a short creator showcase: quiet, confident, few words
-   IDEA an elevator car: brushed steel walls, a red floor display, round call buttons, one floor per outfit
-   PICTURE the side-by-side video large, with a floor panel whose buttons jump the final clip to each look
-   COLOUR brushed steel ground, near-black ink, one red LED accent; at night graphite with the same red
-   TYPE Barlow Condensed (elevator signage) + Inter
-   LAYOUT laptop: video left two-thirds, floor panel right; phone: title, video, panel row */
-:root{color-scheme:light dark;--bg:light-dark(#dfe2e5,#141619);--steel:light-dark(#c9cdd2,#24272b);--plate:light-dark(#f2f3f4,#1c1f22);--ink:light-dark(#121416,#eceef0);--mute:light-dark(#4a5057,#a3a9b0);--line:light-dark(#aeb4ba,#3a3f45);--led:#ff3b24;--disp:#0d0f10}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a case study from the same dark studio: calm, cinematic, one thing at a time
+   IDEA a film viewer: one screen, one switch (side by side / final), a film strip of looks beneath
+   PICTURE the video itself, large and centred, nothing competing beside it
+   COLOUR the portfolio board: near black, phosphor green accent, mint-grey text
+   TYPE Chakra Petch + Inter, same as the home page
+   LAYOUT laptop: title row, video stage, strip; phone: stacked, strip scrolls sideways */
+:root{--bg:#05070a;--board:#0a1210;--ink:#e6f2ec;--mute:#8fa39a;--trace:#1f6b48;--glow:#3dfc9a;--line:#16241e}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);background-image:repeating-linear-gradient(90deg,transparent 0 2px,color-mix(in srgb,var(--ink) 3%,transparent) 2px 3px);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,.disp{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
-h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.01em;margin:0;font-weight:700;text-wrap:balance}
-h2{font-size:32px;line-height:1.05;margin:0 0 16px;font-weight:700}
-.lede{font-size:17px;color:var(--mute);max-width:60ch;margin:10px 0 0}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:24px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;background:var(--plate);white-space:nowrap}
-.tag:hover,.tag:focus-visible{border-color:var(--ink)}
-.car{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:stretch}
-.screen{background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset}
-.screen video{display:block;width:100%;height:100%;max-height:78svh;object-fit:contain;background:#000}
-.panel{background:linear-gradient(160deg,var(--plate),var(--steel));border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
-.display{background:var(--disp);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 12%,transparent)}
-.display .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:56px;line-height:1;color:var(--led);text-shadow:0 0 12px color-mix(in srgb,var(--led) 60%,transparent);min-width:1ch;text-align:center}
-.display .t{color:#f3d9d4;font-size:15px;line-height:1.3}
-.display .t small{display:block;color:#9a8f8c;font-size:13px}
-.final{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:340px;align-self:center;width:100%}
-.final video{width:100%;height:100%;object-fit:cover;display:block}
-.btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.btn{appearance:none;font:700 20px "Barlow Condensed",sans-serif;width:100%;aspect-ratio:1;min-height:44px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 35% 30%,var(--plate),var(--steel));color:var(--ink);cursor:pointer;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
-.btn:focus-visible{outline:2px solid var(--led);outline-offset:2px}
-.btn[aria-pressed=true]{color:var(--led);box-shadow:0 0 0 2px var(--led),0 0 14px color-mix(in srgb,var(--led) 50%,transparent)}
-.hint{font-size:13px;color:var(--mute);margin:0}
-.looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.look{appearance:none;border:1px solid var(--line);background:var(--plate);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
-.look img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
-.look span{display:block;padding:10px 12px;font-size:14px;line-height:1.3}
-.look b{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--led);margin-right:6px}
-.look:focus-visible{outline:2px solid var(--led);outline-offset:2px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
-.step{border-top:2px solid var(--ink);padding-top:12px}
-.step h3{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
-.step p{margin:0;color:var(--mute)}
-.sheet{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
-.sheet img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
-.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.car{grid-template-columns:minmax(0,1fr)}.final{display:none}.sheet{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.display .n{font-size:44px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+h1,h2,h3,.seg button,.nav a.me{font-family:"Chakra Petch","Arial Narrow",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px}
+.nav .me{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.nav .me img{width:32px;height:32px;border-radius:50%;border:1px solid var(--trace)}
+.nav .back{color:var(--mute);text-decoration:none;font-size:15px}
+.nav .back:hover,.nav .back:focus-visible{color:var(--glow)}
+.head{padding-block:clamp(16px,4vw,40px) 20px}
+.kicker{color:var(--glow);font-size:14px;margin:0 0 8px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{color:var(--mute);font-size:17px;max-width:56ch;margin:12px 0 0}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;background:#000;overflow:hidden;box-shadow:0 30px 80px -40px color-mix(in srgb,var(--glow) 30%,transparent)}
+.stage video{display:block;width:100%;height:min(72svh,640px);object-fit:contain;background:#000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--board)}
+.seg button{appearance:none;border:0;background:transparent;color:var(--mute);font-size:15px;font-weight:500;min-height:40px;padding:0 18px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--glow);color:#03130b;font-weight:700}
+.seg button:focus-visible,.look:focus-visible,.btn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.meta{color:var(--mute);font-size:14px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 16px}
+.sec{padding-block:clamp(36px,6vw,72px) 0}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.look{appearance:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--board);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:border-color .2s,transform .2s}
+.look:hover{border-color:var(--trace);transform:translateY(-2px)}
+.look[aria-current=true]{border-color:var(--glow)}
+.look img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 28%}
+.look span{display:block;padding:10px 12px;font-size:14px;line-height:1.35}
+.hint{color:var(--mute);font-size:13px;margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step{background:var(--board);padding:22px}
+.step b{display:block;font:700 13px "Chakra Petch",sans-serif;color:var(--glow);margin-bottom:6px}
+.step h3{margin:0 0 6px;font-size:22px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.char{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.char img{width:100%;display:block;border-radius:14px;border:1px solid var(--line)}
+.char p{color:var(--mute);margin:0 0 12px}
+.cta{margin-block:clamp(40px,7vw,80px);border:1px solid var(--trace);border-radius:20px;padding:clamp(24px,4vw,40px);background:radial-gradient(ellipse at 90% 0%,#0f2a1e 0,var(--board) 60%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{margin:0 0 6px}
+.cta p{margin:0;color:var(--mute);max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--trace)}
+.btn.main{background:var(--glow);color:#03130b;border-color:var(--glow)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.char{grid-template-columns:minmax(0,1fr)}.strip{grid-auto-columns:42%}.stage video{height:auto;max-height:70svh;aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){.look{transition:none}.look:hover{transform:none}}
 </style>
 </head>
 <body>
-<header class="band" style="padding-bottom:0">
-  <div class="wrap" style="margin-bottom:20px"><a class="tag" href="../">← GK · all works</a></div>
-  <div class="wrap top">
-    <div>
-      <h1>Skylar, five looks, one elevator</h1>
-      <p class="lede">My AI character Skylar, dropped into an elevator outfit-swap template. Same camera, same whip-pan cuts, her face and five new outfits.</p>
-    </div>
-    <nav class="tags" aria-label="Links">
-      <a class="tag" href="https://higgsfield.ai">Made with Higgsfield</a>
-      <a class="tag" href="https://higgsfield.ai/s/psfa02106e9c0f409da1c9e423a5a704e1">Original template</a>
-    </nav>
-  </div>
-</header>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="me" href="../"><img src="../assets/avatar.jpg" alt="">GK</a>
+    <a class="back" href="../#works">← All works</a>
+  </nav>
 
-<main>
-<section class="band">
-  <div class="wrap car">
-    <div class="screen">
-      <video id="cmp" src="compare.mp4" poster="compare_poster.jpg" controls playsinline muted loop preload="metadata" aria-label="Original template on the left, Skylar version on the right"></video>
+  <header class="head">
+    <p class="kicker">AI video · Character</p>
+    <h1>Skylar: five looks, one elevator</h1>
+    <p class="lede">My AI character Skylar, cast into an elevator outfit-swap template. Same camera and whip-pan cuts, her face, five new outfits.</p>
+  </header>
+
+  <section aria-label="Video">
+    <div class="stage">
+      <video id="vid" src="compare.mp4" poster="compare_poster.jpg" controls playsinline muted loop preload="metadata"></video>
     </div>
-    <aside class="panel" aria-label="Floor panel">
-      <div class="display" aria-live="polite">
-        <div class="n disp" id="floor">1</div>
-        <div class="t"><span id="lookName">Charcoal wool coat</span><small>Floor = outfit</small></div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="View">
+        <button id="v-compare" aria-pressed="true" data-src="compare.mp4" data-poster="compare_poster.jpg">Side by side</button>
+        <button id="v-final" aria-pressed="false" data-src="result.mp4" data-poster="result_poster.jpg">Final</button>
       </div>
-      <div class="final"><video id="fin" src="result.mp4" poster="result_poster.jpg" playsinline muted loop preload="metadata" aria-label="Final Skylar clip"></video></div>
-      <div class="btns" id="btns"></div>
-      <p class="hint">Press a floor to jump the clip to that outfit. Left video: original, right: Skylar.</p>
-    </aside>
-  </div>
-</section>
+      <span class="meta">7 sec · left: original template, right: Skylar</span>
+    </div>
+  </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <h2>The five outfits</h2>
-    <div class="looks" id="looks"></div>
-  </div>
-</section>
+  <section class="sec" aria-labelledby="looks-h">
+    <h2 id="looks-h">The looks</h2>
+    <div class="strip" id="strip"></div>
+    <p class="hint">Tap a look to jump to it.</p>
+  </section>
 
-<section class="band" style="background:var(--steel)">
-  <div class="wrap">
-    <h2>How it was made</h2>
+  <section class="sec" aria-labelledby="how-h">
+    <h2 id="how-h">How it was made</h2>
     <div class="steps">
-      <div class="step"><h3>1. Face</h3><p>Two shots from Skylar's character sheet: front and three-quarter.</p></div>
-      <div class="step"><h3>2. Outfits</h3><p>Five outfit images generated as clean product shots on white.</p></div>
-      <div class="step"><h3>3. Motion</h3><p>Higgsfield Genjutsu took the template's camera and poses and put Skylar in each look.</p></div>
+      <div class="step"><b>Step 1</b><h3>Face</h3><p>Front and three-quarter shots from Skylar's character sheet.</p></div>
+      <div class="step"><b>Step 2</b><h3>Outfits</h3><p>Five outfits generated as clean product shots on white.</p></div>
+      <div class="step"><b>Step 3</b><h3>Motion</h3><p>Higgsfield Genjutsu kept the template's camera and poses and put Skylar in each look.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band">
-  <div class="wrap sheet">
-    <img src="sheet.jpg" alt="Skylar character sheet v5: sixteen views of a woman with a short wavy black bob in a leather jacket" loading="lazy">
+  <section class="sec char" aria-labelledby="char-h">
+    <img src="sheet.jpg" alt="Skylar character sheet: sixteen views of a woman with a short wavy black bob in a leather jacket" loading="lazy">
     <div>
-      <h2>Meet Skylar</h2>
-      <p class="lede">Character sheet v5: sixteen angles, no makeup, short wavy black bob. The video keeps her face and mood; the hair came out longer than the sheet, and the template's sunglasses and woven bag stayed in. Next pass fixes that.</p>
+      <h2 id="char-h">Meet Skylar</h2>
+      <p>Character sheet v5: sixteen angles, no makeup, short wavy black bob.</p>
+      <p>The video keeps her face and mood. The hair came out longer than the sheet, and the template's sunglasses and bag stayed in: next version fixes that.</p>
     </div>
-  </div>
-</section>
-</main>
+  </section>
 
-<footer class="band foot">
-  <span>7-second clip · 720×1280</span>
-  <span>By <a href="https://x.com/GinK_Artist">@GinK_Artist</a> · Template: Higgsfield community preset · <a href="https://higgsfield.ai">higgsfield.ai</a></span>
-</footer>
+  <section class="cta" aria-labelledby="cta-h">
+    <div>
+      <h2 id="cta-h">Want this for your brand?</h2>
+      <p>Outfit swaps, AI characters and short ad films for products and fashion. Send a message on X.</p>
+    </div>
+    <div class="btns">
+      <a class="btn main" href="https://x.com/GinK_Artist">Message on X</a>
+      <a class="btn" href="https://higgsfield.ai/s/psfa02106e9c0f409da1c9e423a5a704e1">Original template</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> GK · Digital creator</span>
+    <span>Made with <a href="https://higgsfield.ai">Higgsfield</a></span>
+  </footer>
+</div>
 
 <script>
 {
+  document.getElementById('yr').textContent=new Date().getFullYear();
   const looks=[
-    {n:1,name:"Charcoal wool coat",t:0.3,img:"look1.jpg"},
-    {n:2,name:"Cream cardigan and denim",t:1.0,img:"look2.jpg"},
-    {n:3,name:"Black turtleneck and trousers",t:3.3,img:"look3.jpg"},
-    {n:4,name:"Long leather coat",t:5.0,img:"look4.jpg"},
-    {n:5,name:"Brown suede trench",t:6.6,img:"look5.jpg"}
+    {name:"Charcoal wool coat",t:0.3,img:"look1.jpg"},
+    {name:"Cream cardigan and denim",t:1.0,img:"look2.jpg"},
+    {name:"Black turtleneck and trousers",t:3.3,img:"look3.jpg"},
+    {name:"Long leather coat",t:5.0,img:"look4.jpg"},
+    {name:"Brown suede trench",t:6.6,img:"look5.jpg"}
   ];
-  const fin=document.getElementById('fin');
-  const cmp=document.getElementById('cmp');
-  const floor=document.getElementById('floor');
-  const lookName=document.getElementById('lookName');
-  const btns=document.getElementById('btns');
-  const grid=document.getElementById('looks');
-  btns.innerHTML=looks.map(l=>`<button class="btn" id="floor-${l.n}" data-n="${l.n}" aria-pressed="${l.n===1}" aria-label="Floor ${l.n}: ${l.name}">${l.n}</button>`).join('');
-  grid.innerHTML=looks.map(l=>`<button class="look" data-n="${l.n}"><img src="${l.img}" alt="Skylar in ${l.name}" loading="lazy"><span><b>${l.n}</b>${l.name}</span></button>`).join('');
-  const mark=n=>{
-    const l=looks[n-1];floor.textContent=l.n;lookName.textContent=l.name;
-    for(const b of btns.children)b.setAttribute('aria-pressed',String(+b.dataset.n===n));
+  const vid=document.getElementById('vid');
+  const strip=document.getElementById('strip');
+  const segs=[document.getElementById('v-compare'),document.getElementById('v-final')];
+  strip.innerHTML=looks.map((l,i)=>`<button class="look" id="look-${i+1}" data-i="${i}"><img src="${l.img}" alt="Skylar in ${l.name}" loading="lazy"><span>${l.name}</span></button>`).join('');
+  const play=()=>{const p=vid.play();if(p)p.catch(()=>{})};
+  const setView=b=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    const t=vid.currentTime;
+    segs.forEach(s=>s.setAttribute('aria-pressed',String(s===b)));
+    vid.poster=b.dataset.poster;vid.src=b.dataset.src;
+    vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(e){}play()},{once:true});
+    document.querySelector('.meta').textContent=b.id==='v-final'?'7 sec · Skylar, final cut':'7 sec · left: original template, right: Skylar';
   };
-  const go=n=>{
-    const l=looks[n-1];mark(n);
-    const v=getComputedStyle(fin.parentElement).display==='none'?cmp:fin;
-    try{v.currentTime=l.t;const p=v.play();if(p)p.catch(()=>{})}catch(e){}
-  };
-  const pick=e=>{const b=e.target.closest('[data-n]');if(b)go(+b.dataset.n)};
-  btns.addEventListener('click',pick);
-  grid.addEventListener('click',e=>{pick(e);document.querySelector('.car').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-  const track=v=>v.addEventListener('timeupdate',()=>{let n=1;for(const l of looks)if(v.currentTime>=l.t-0.3)n=l.n;mark(n)});
-  track(fin);track(cmp);
-  document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='5'&&!e.target.closest('input,textarea'))go(+e.key)});
-  const auto=()=>{for(const v of [cmp,fin]){const p=v.play();if(p)p.catch(()=>{})}};
-  auto();
+  segs.forEach(s=>s.addEventListener('click',()=>setView(s)));
+  strip.addEventListener('click',e=>{
+    const b=e.target.closest('.look');if(!b)return;
+    for(const x of strip.children)x.removeAttribute('aria-current');
+    b.setAttribute('aria-current','true');
+    try{vid.currentTime=looks[+b.dataset.i].t}catch(err){}
+    play();
+    const top=document.querySelector('.stage').getBoundingClientRect().top;
+    if(top<0)document.querySelector('.stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  });
+  play();
 }
 </script>
 </body>
