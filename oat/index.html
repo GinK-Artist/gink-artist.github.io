@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OAT · The Weekday Edit · GK</title>
-<meta name="description" content="OAT, a 10-second fashion lookbook reel with GK's AI character Skylar: one tonal oatmeal outfit, sixteen beat cuts, a weekday morning commute. Made locally in ComfyUI.">
+<meta name="description" content="OAT, a 10-second fashion lookbook reel with GK's AI character Skylar: one tonal oatmeal outfit, sixteen beat cuts, a weekday morning commute. Made locally on my own PC.">
 <meta property="og:title" content="OAT: The Weekday Edit">
 <meta property="og:description" content="A fashion lookbook reel with AI character Skylar. Sixteen cuts on the beat, one oatmeal outfit, made locally by GinK Studio.">
-<meta property="og:image" content="https://gink-artist.github.io/assets/oat-card.jpg">
+<meta property="og:image" content="https://gink-artist.github.io/assets/oat-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://gink-artist.github.io/oat/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@GinK_Artist">
@@ -102,7 +104,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
         <button id="v-compare" aria-pressed="true" data-src="lookbook.mp4" data-poster="lookbook_poster.jpg">Lookbook</button>
         <button id="v-final" aria-pressed="false" data-src="clean.mp4" data-poster="clean_poster.jpg">Clean</button>
       </div>
-      <span class="meta">10 sec · lookbook graphics on, sound on for the beat</span>
+      <span class="meta">10 sec · starts muted, tap the speaker for the beat</span>
     </div>
   </section>
 
@@ -115,8 +117,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   <section class="sec" aria-labelledby="how-h">
     <h2 id="how-h">How it was made</h2>
     <div class="steps">
-      <div class="step"><b>Step 1</b><h3>Beat</h3><p>A short deep-house track, made first. Every cut lands on a kick, about half a second each.</p></div>
-      <div class="step"><b>Step 2</b><h3>Shots</h3><p>Sixteen stills and short image-to-video takes, all on my own PC in ComfyUI, with Skylar's face from her sheet.</p></div>
+      <div class="step"><b>Step 1</b><h3>Beat</h3><p>A short deep-house track, generated on the same PC and made first. Every cut lands on a kick, about half a second each.</p></div>
+      <div class="step"><b>Step 2</b><h3>Shots</h3><p>Sixteen stills and short image-to-video takes, all on my own PC in ComfyUI, with Skylar's face from her v6 sheet.</p></div>
       <div class="step"><b>Step 3</b><h3>Graphics</h3><p>The lookbook layer is drawn in code. Each piece gets a dot that follows it, and its name is added to the list.</p></div>
     </div>
   </section>
@@ -125,7 +127,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
     <img src="sheet.jpg" alt="Skylar character sheet v6: views of a woman with a wavy black bob in a leather jacket" loading="lazy">
     <div>
       <h2 id="char-h">Meet Skylar</h2>
-      <p>Character sheet v6, cleaned up in high resolution: no makeup, light freckles, wavy black bob.</p>
+      <p>Character sheet v6, cleaned up in high resolution: minimal makeup, light freckles, wavy black bob.</p>
       <p>Getting her face to hold up under a hat brim took a few rounds. The non-face inserts are upscaled from smaller takes, so some textures are a bit soft.</p>
     </div>
   </section>
@@ -145,7 +147,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   <footer>
     <span>© <span id="yr">2026</span> GK · Digital creator</span>
     <a class="kofi" href="https://ko-fi.com/ginkartist"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>Enjoyed this? Support on Ko-fi</a>
-    <span>Made locally with ComfyUI · GinK Studio</span>
+    <span>Made locally on my own PC · GinK Studio</span>
   </footer>
 </div>
 
@@ -160,7 +162,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
     {name:"Knit bucket hat",t:2.45,img:"look5.jpg"},
     {name:"35mm rangefinder",t:3.0,img:"look6.jpg"},
     {name:"Ribbed turtleneck",t:4.1,img:"look7.jpg"},
-    {name:"Iced milk tea",t:5.2,img:"look8.jpg"}
+    {name:"Iced tea",t:5.2,img:"look8.jpg"}
   ];
   const vid=document.getElementById('vid');
   const strip=document.getElementById('strip');
@@ -169,17 +171,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   const play=()=>{const p=vid.play();if(p)p.catch(()=>{})};
   const setView=b=>{
     if(b.getAttribute('aria-pressed')==='true')return;
-    const t=vid.currentTime;
+    const t=vid.currentTime;vid.muted=false;
     segs.forEach(s=>s.setAttribute('aria-pressed',String(s===b)));
     vid.poster=b.dataset.poster;vid.src=b.dataset.src;
     vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(e){}play()},{once:true});
-    document.querySelector('.meta').textContent=b.id==='v-final'?'10 sec · the film without graphics':'10 sec · lookbook graphics on, sound on for the beat';
+    document.querySelector('.meta').textContent=b.id==='v-final'?'10 sec · the film without graphics':'10 sec · lookbook graphics on, sound on';
   };
   segs.forEach(s=>s.addEventListener('click',()=>setView(s)));
   strip.addEventListener('click',e=>{
     const b=e.target.closest('.look');if(!b)return;
     for(const x of strip.children)x.removeAttribute('aria-current');
-    b.setAttribute('aria-current','true');
+    b.setAttribute('aria-current','true');vid.muted=false;
     try{vid.currentTime=looks[+b.dataset.i].t}catch(err){}
     play();
     const top=document.querySelector('.stage').getBoundingClientRect().top;

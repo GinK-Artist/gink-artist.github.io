@@ -7,7 +7,9 @@
 <meta name="description" content="GK's AI character Skylar changes through five outfits inside a steel elevator. Compare it with the original template and see how it was made.">
 <meta property="og:title" content="Skylar: five looks, one elevator">
 <meta property="og:description" content="AI character Skylar, five outfits, one elevator. A GK experiment made with Higgsfield Genjutsu.">
-<meta property="og:image" content="https://gink-artist.github.io/assets/og.jpg">
+<meta property="og:image" content="https://gink-artist.github.io/assets/skylar-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://gink-artist.github.io/skylar/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@GinK_Artist">
@@ -27,6 +29,7 @@
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
+.char p a{color:var(--glow);text-decoration:underline;text-underline-offset:3px}
 h1,h2,h3,.seg button,.nav a.me{font-family:"Chakra Petch","Arial Narrow",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px}
@@ -102,7 +105,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
         <button id="v-compare" aria-pressed="true" data-src="compare.mp4" data-poster="compare_poster.jpg">Side by side</button>
         <button id="v-final" aria-pressed="false" data-src="result.mp4" data-poster="result_poster.jpg">Final</button>
       </div>
-      <span class="meta">7 sec · left: original template, right: Skylar</span>
+      <span class="meta">7 sec · left: original template, right: Skylar · starts muted, tap the speaker for sound</span>
     </div>
   </section>
 
@@ -115,18 +118,18 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   <section class="sec" aria-labelledby="how-h">
     <h2 id="how-h">How it was made</h2>
     <div class="steps">
-      <div class="step"><b>Step 1</b><h3>Face</h3><p>Front and three-quarter shots from Skylar's character sheet.</p></div>
+      <div class="step"><b>Step 1</b><h3>Face</h3><p>Front and three-quarter shots from Skylar's v5 character sheet.</p></div>
       <div class="step"><b>Step 2</b><h3>Outfits</h3><p>Five outfits generated as clean product shots on white.</p></div>
       <div class="step"><b>Step 3</b><h3>Motion</h3><p>Higgsfield Genjutsu kept the template's camera and poses and put Skylar in each look.</p></div>
     </div>
   </section>
 
   <section class="sec char" aria-labelledby="char-h">
-    <img src="sheet.jpg" alt="Skylar character sheet: sixteen views of a woman with a short wavy black bob in a leather jacket" loading="lazy">
+    <img src="sheet.jpg" alt="Skylar character sheet v6: eight views of a woman with a wavy black bob in a leather jacket" loading="lazy">
     <div>
       <h2 id="char-h">Meet Skylar</h2>
-      <p>Character sheet v5: sixteen angles, no makeup, short wavy black bob.</p>
-      <p>The video keeps her face and mood. The hair came out longer than the sheet, and the template's sunglasses and bag stayed in: next version fixes that.</p>
+      <p>Character sheet v6, her current look: eight angles, minimal makeup, light freckles, wavy black bob.</p>
+      <p>This video was made from the older v5 sheet. It keeps her face and mood, but the hair came out longer and the template's sunglasses and bag stayed in. The newer <a href="../oat/">OAT reel</a> uses v6.</p>
     </div>
   </section>
 
@@ -167,17 +170,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   const play=()=>{const p=vid.play();if(p)p.catch(()=>{})};
   const setView=b=>{
     if(b.getAttribute('aria-pressed')==='true')return;
-    const t=vid.currentTime;
+    const t=vid.currentTime;vid.muted=false;
     segs.forEach(s=>s.setAttribute('aria-pressed',String(s===b)));
     vid.poster=b.dataset.poster;vid.src=b.dataset.src;
     vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(e){}play()},{once:true});
-    document.querySelector('.meta').textContent=b.id==='v-final'?'7 sec · Skylar, final cut':'7 sec · left: original template, right: Skylar';
+    document.querySelector('.meta').textContent=b.id==='v-final'?'7 sec · Skylar, final cut, sound on':'7 sec · left: original template, right: Skylar, sound on';
   };
   segs.forEach(s=>s.addEventListener('click',()=>setView(s)));
   strip.addEventListener('click',e=>{
     const b=e.target.closest('.look');if(!b)return;
     for(const x of strip.children)x.removeAttribute('aria-current');
-    b.setAttribute('aria-current','true');
+    b.setAttribute('aria-current','true');vid.muted=false;
     try{vid.currentTime=looks[+b.dataset.i].t}catch(err){}
     play();
     const top=document.querySelector('.stage').getBoundingClientRect().top;
